@@ -1,0 +1,134 @@
+02.13 11:15 PM
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Private Valentine Mail</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#0f0f0f;
+  color:white;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+}
+
+.box{
+  max-width:500px;
+  z-index:2;
+}
+
+input{
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  margin-top:10px;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  border-radius:20px;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+.hidden{
+  display:none;
+}
+
+/* Floating Hearts */
+.heart{
+  position: absolute;
+  bottom: -50px;
+  font-size:20px;
+  animation: float 6s linear infinite;
+  color:#ff4d6d;
+}
+
+@keyframes float{
+  0%{transform: translateY(0) scale(1); opacity:1;}
+  100%{transform: translateY(-100vh) scale(1.5); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgmusic" loop>
+  <source src="tere-sang-yaara.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box" id="login">
+  <h1> Secure Message</h1>
+  <p>This message is only for <b>Kanishka ❤️</b></p>
+  <input type="password" id="password" placeholder="Enter Password">
+  <br>
+  <button onclick="checkPassword()">Unlock</button>
+  <p id="error" style="color:#ff4d6d;"></p>
+</div>
+
+<div class="box hidden" id="mail">
+  <h2> New Message</h2>
+  <p><b>From:</b> Abhishek Singh</p>
+  <p><b>To:</b> Kanishka</p>
+  <p><b>Subject:</b> You are my favorite notification </p>
+  <hr>
+  <p>
+  Hi Kanishka ❤️ <br><br>
+  Pata hai mujhe sabse zyada kya pasand hai?  
+  Tumhara naam mere phone pe notification me dekhna 🥺✨ <br><br>
+  Tum meri smile ka reason ho, meri peace ho,  
+  aur meri life ka sabse beautiful part ho. <br><br>
+  Agar life ek inbox hoti na,  
+  to main tumhe Starred ⭐, Important ❗  
+  aur Forever ❤️ me save kar deta. <br><br>
+  Happy Valentine’s Day  <br>
+  – Always yours, <br>
+  Abhishek
+  </p>
+</div>
+
+<script>
+function checkPassword(){
+  var entered = document.getElementById("password").value;
+  var correct = "kanishka";
+
+  if(entered.toLowerCase() === correct.toLowerCase()){
+    document.getElementById("login").style.display="none";
+    document.getElementById("mail").classList.remove("hidden");
+    startHearts();
+    document.getElementById("bgmusic").play();
+  } else {
+    document.getElementById("error").innerHTML="❌ Wrong Password... Try again ";
+  }
+}
+
+function startHearts(){
+  setInterval(function(){
+    var heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(function(){
+      heart.remove();
+    },6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
